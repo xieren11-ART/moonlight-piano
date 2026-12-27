@@ -307,9 +307,110 @@ body.focus #activity{top:48px;bottom:auto}
 .key{font-variant-numeric:lining-nums}
 #inner .check{width:100%;color:var(--gold)}
 
+
+/* Use the viewport's long edge for the instrument, even in a portrait-only webview. */
+#stage{
+ position:fixed;left:0;top:0;width:100%;height:100%;height:100dvh;overflow:hidden;
+ --in-left:env(safe-area-inset-left,0px);--in-right:env(safe-area-inset-right,0px);
+ --in-top:env(safe-area-inset-top,0px);--in-bottom:env(safe-area-inset-bottom,0px);
+ --short:1vh;--short:1dvh;
+}
+#room{height:100%}
+.turned #stage{
+ width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg);
+ --in-left:env(safe-area-inset-top,0px);--in-right:env(safe-area-inset-bottom,0px);
+ --in-top:env(safe-area-inset-right,0px);--in-bottom:env(safe-area-inset-left,0px);
+ --short:1vw;
+}
+#orientation{
+ display:inline-flex;align-items:center;justify-content:center;gap:5px;height:36px;padding:0 12px;
+ margin-left:5px;border:1px solid #ecd2a278;border-radius:22px;font:500 13px/1 -apple-system,"PingFang SC",sans-serif;
+ letter-spacing:.06em;color:#f6dfb0;background:linear-gradient(#213049bf,#0a1831cc);
+ white-space:nowrap;flex-shrink:0;
+}
+#orientation svg{width:18px;height:18px}
+#orientation:active{background:#3f4b5a}
+.turned #orientation svg{transform:rotate(90deg)}
+body:not(.turned) #orientation{background:linear-gradient(#ffebc1,#e4c084);color:#192338}
+@media(max-width:385px){
+ body:not(.turned) .mark{font-size:11px;letter-spacing:.1em;gap:5px}
+ body:not(.turned) nav .icon{width:32px}
+ body:not(.turned) #orientation{padding:0 9px;margin-left:2px}
+}
+@media(max-width:338px){body:not(.turned) .mark{font-size:0;gap:0}}
+
+/* Both the native and in-page landscape views share one keyboard geometry. */
+.horizontal #stage{--strip:clamp(48px,calc(var(--short)*13.8),63px)}
+.horizontal .scene{background:linear-gradient(90deg,#01091995,transparent 60%),url('night.webp') 62% 46%/cover no-repeat,#030d1e}
+.horizontal header{padding:calc(var(--in-top) + 4px) max(14px,var(--in-right)) 0 max(14px,var(--in-left));justify-content:flex-start;gap:clamp(15px,calc(48% - 265px),210px)}
+.horizontal .mark{font-size:13px;letter-spacing:.16em;gap:7px}
+.horizontal .mark svg{width:26px}
+.horizontal nav{position:static;transform:none;gap:1px;padding:0 0 0 5px;background:#06162b9c;border-radius:24px}
+.horizontal nav i,.horizontal #volume{display:none}
+.horizontal .icon{width:38px;height:38px}
+.horizontal .icon svg{width:19px;height:19px}
+.horizontal .dedication{top:61%;left:max(5%,calc(var(--in-left) + 6px));transform:translateY(-50%);text-align:left;width:max-content}
+.horizontal h1{font-size:clamp(24px,calc(var(--short)*8.7),43px);letter-spacing:.13em}
+.horizontal .model{display:flex;font-size:clamp(9px,calc(var(--short)*2.55),13px);letter-spacing:.085em;margin-top:5px}
+.horizontal #letter{position:absolute;top:50%;left:100%;margin:0 0 0 15px;transform:translateY(-50%);padding:9px;border:1px solid #f3d3986b;font-size:0;gap:0;background:#07172d80}
+.horizontal #letter svg{width:20px;height:20px}
+.horizontal .case{padding-bottom:max(7px,var(--in-bottom));padding-inline:max(8px,var(--in-left)) max(8px,var(--in-right))}
+.horizontal #keys{height:calc(var(--short)*46);min-height:98px;border-top-width:5px}
+.horizontal.focus #keys{height:calc(var(--short)*61)}
+.horizontal .strip{
+ grid-template-columns:1fr 34% 1fr;grid-template-rows:1fr;column-gap:1%;padding:0 max(7px,var(--in-right)) 0 max(7px,var(--in-left));
+}
+.horizontal .group{justify-content:space-evenly;gap:0}
+.horizontal .group i{display:none}
+.horizontal .tool{flex-direction:column;justify-content:center;min-width:42px;gap:2px;font-size:11.5px}
+.horizontal .tool svg{width:18px;height:18px}
+.horizontal .finder{grid-column:2;grid-row:1;gap:3px}
+.horizontal .options{grid-column:3}
+.horizontal .finder .icon{display:flex;width:30px;height:42px}
+.horizontal #map{height:23px;margin-inline:1px}
+.horizontal #now{bottom:7px;font-size:14px;padding:4px 12px}
+.horizontal #now small{font-size:11px}
+.horizontal #activity,.horizontal #hint{top:calc(5px + var(--in-top));bottom:auto;right:auto;left:50%;transform:translateX(-50%);font-size:12px;max-width:90%;width:max-content}
+.horizontal #stop{height:33px}
+.horizontal.busy nav{visibility:hidden}
+.horizontal.busy #now{left:50%;transform:translateX(-50%);max-width:55%;overflow:hidden}
+.horizontal dialog{padding:0;overflow:hidden;font-size:14px}
+.horizontal #inner{padding:20px 22px;max-height:calc(88dvh - 3px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.horizontal #close{background:#101f35f2;box-shadow:0 0 0 1px #f6dfb02e;top:8px;right:9px;height:34px;width:34px}
+.turned dialog{
+ position:fixed;left:50%;top:50%;right:auto;bottom:auto;
+ width:min(460px,90vh);width:min(460px,90dvh);max-width:none;max-height:88vw;
+ margin:0;transform:translate(-50%,-50%) rotate(90deg);
+}
+.turned #inner{max-height:calc(88vw - 3px)}
+.horizontal #inner .note{padding:0}
+.horizontal #inner .note h2{font-size:25px;margin:4px 0 8px}
+.horizontal #inner .note p{font-size:15px;line-height:1.62;margin:8px 0}
+.horizontal #inner .note footer{margin-top:12px}
+.horizontal #inner .note svg{width:24px}
+@container (max-width:655px){
+ .horizontal .mark{font-size:0;gap:0}
+ .horizontal header{gap:clamp(14px,calc(40% - 155px),95px)}
+}
+@media (max-width:560px) and (max-height:560px),(max-width:350px) and (max-height:660px){
+ .horizontal .mark{font-size:11px;gap:4px;letter-spacing:.05em}
+ .horizontal .strip{grid-template-columns:1fr 28% 1fr}
+ .horizontal .tool{font-size:10px;min-width:33px}
+ .horizontal .finder .icon{width:23px}
+ .horizontal nav .icon{width:33px}
+}
+@media (max-height:320px),(max-width:320px){
+ .horizontal #keys{height:calc(var(--short)*42)}
+ .horizontal .mark{font-size:0;gap:0}
+ .horizontal .dedication{top:62%}
+ .horizontal .model{display:none}
+ .horizontal #letter{padding:6px;margin-left:8px}
+ .horizontal #now{bottom:2px}
+}
 </style>
 </head>
 <body>
+<div id="stage">
 <main id="room">
 <section class="scene" aria-label="月光琴房">
   <header>
@@ -327,6 +428,12 @@ body.focus #activity{top:48px;bottom:auto}
       <button class="icon" id="help" title="演奏指南" aria-label="演奏指南" data-i="help"></button>
       <button class="icon" id="settings" title="声音与键盘设置" aria-label="声音与键盘设置" data-i="sliders"></button>
       <button class="icon" id="expand" title="全屏演奏" aria-label="全屏演奏" data-i="expand"></button>
+      <button type="button" id="orientation" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <rect x="2.5" y="7" width="19" height="11" rx="2.4"/><path d="M18.5 11v3M6 4.5a9 9 0 0 1 10-2M6 1.8v2.7h3"/>
+        </svg>
+        <span>横屏</span>
+      </button>
     </nav>
   </header>
   <div class="dedication">
@@ -366,6 +473,7 @@ body.focus #activity{top:48px;bottom:auto}
 <div id="sparks" aria-hidden="true"></div>
 <div id="hint" role="status"></div>
 <div id="activity" hidden><button id="stop"><span></span><b></b><time></time><span data-i="stop"></span></button></div>
+</div>
 <dialog id="panel" aria-labelledby="title">
   <button class="icon" id="close" aria-label="关闭" data-i="close" autofocus></button>
   <div id="inner"></div>
@@ -769,6 +877,29 @@ function hint(s,t=1700){
  hintT=setTimeout(()=>$('hint').classList.remove('show'),t);
 }
 const keyZone=$('keys'), panel=$('panel'), map=$('map'), mini=map.firstElementChild, now=$('now');
+const stage=$('stage'), orientationButton=$('orientation');
+let portraitRequested=false, rotated=false, stageWidth=0, stageHeight=0;
+// The browser may stay in portrait even when the phone is held sideways.
+// Turn the whole instrument in the page and keep input in its local axes.
+function layout(){
+ const portraitPhone=innerWidth<=540 && innerHeight>innerWidth;
+ const turn=portraitPhone&&!portraitRequested;
+ const horizontal=turn || (innerWidth>innerHeight && innerHeight<=540 && innerWidth<=1100);
+ if(stageWidth && (rotated!==turn || (stageWidth>stageHeight)!==(turn||innerWidth>innerHeight))){
+  releaseHands();
+  $('sparks').replaceChildren();
+ }
+ rotated=turn;
+ document.body.classList.toggle('turned',rotated);
+ document.body.classList.toggle('horizontal',horizontal);
+ orientationButton.hidden=!portraitPhone;
+ orientationButton.lastElementChild.textContent=rotated?'竖屏':'横屏';
+ orientationButton.title=rotated?'切换到竖屏':'切换到横屏';
+ stageWidth=stage.clientWidth;
+ stageHeight=stage.clientHeight;
+ resetRange();
+}
+orientationButton.onclick=()=>{portraitRequested=!portraitRequested;layout()};
 const notes=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
 const name=m=>notes[m%12]+(Math.floor(m/12)-1);
 const black=m=>notes[m%12].length>1;
@@ -811,7 +942,7 @@ function showKeys(pos,manual=false,keepAnchor=false){
   const k=keys[m];k.hidden=m<lo||m>hi;
   if(!k.hidden){
    k.style.left=(+k.dataset.x-start)/count*100+'%';
-   k.style.width=black(m)?62/count+'%':'calc('+100/count+'% - '+(count>36&&innerWidth<850?.65:1.15)+'px)';
+   k.style.width=black(m)?62/count+'%':'calc('+100/count+'% - '+(count>36&&stageWidth<850?.65:1.15)+'px)';
   }
  }
  if(!keepAnchor&&(manual||anchor<lo||anchor>hi)) anchor=clamp(Math.ceil(lo/12)*12,24,96);
@@ -827,7 +958,7 @@ function showKeys(pos,manual=false,keepAnchor=false){
  displayLabels();
 }
 function visibleCount(){
- return innerWidth<=500?9:innerWidth<750?13:innerWidth<960?15:innerWidth<1200?22:29;
+ return stageWidth<=500?9:stageWidth<610?13:stageWidth<960?15:stageWidth<1200?22:29;
 }
 function region(newZoom,center=null){
  zoom=newZoom;
@@ -843,16 +974,21 @@ function shift(dir){
  hint(map.getAttribute('aria-valuetext'),800);
 }
 function resetRange(){
- const kind=(innerWidth>=1120&&innerHeight>530?'wide':innerWidth>innerHeight?'landscape':'small')+visibleCount();
- if(kind!==mode){mode=kind;region(kind.startsWith('wide')?0:1)}
+ const kind=(stageWidth>=1120&&stageHeight>530?'wide':stageWidth>stageHeight?'landscape':'small')+visibleCount();
+ if(kind!==mode){
+  const keep=mode && !mode.startsWith('wide')&&!kind.startsWith('wide');
+  mode=kind;
+  region(keep?zoom:kind.startsWith('wide')?0:1);
+ }
  else displayLabels();
 }
-resetRange();
-window.addEventListener('resize',resetRange);
+layout();
+window.addEventListener('resize',layout);
+window.visualViewport?.addEventListener('resize',layout);
 $('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
 let grab=null;
 function moveRange(e){
- const r=map.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*52;
+ const r=map.getBoundingClientRect(),x=(rotated?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width)*52;
  if(e.type==='pointerdown'){
   const whole=count===52;
   if(whole)region(1);
@@ -873,7 +1009,7 @@ function rangeTouch(e){
   if(e.type==='touchend'||e.type==='touchcancel'){
    if(grab?.id===pointerId)grab=null;
   }else if(!grab||grab.id===pointerId){
-   moveRange({type:e.type==='touchstart'?'pointerdown':'pointermove',pointerId,clientX:t.clientX});
+   moveRange({type:e.type==='touchstart'?'pointerdown':'pointermove',pointerId,clientX:t.clientX,clientY:t.clientY});
   }
  }
 }
@@ -888,9 +1024,11 @@ $('labels').onclick=()=>{names=(names+1)%modes.length;displayLabels();hint(modes
 function spark(m){
  if(!motion||keys[m].hidden||!Element.prototype.animate||$('sparks').childElementCount>65)return;
  const rect=keys[m].getBoundingClientRect();
+ const left=rotated?rect.top:rect.left, top=rotated?stageHeight-rect.right:rect.top;
+ const width=rotated?rect.height:rect.width;
  for(let i=0;i<5;i++){
   const p=document.createElement('b'),size=1.4+Math.random()*2;
-  p.style.cssText='width:'+size+'px;height:'+size+'px;left:'+(rect.x+rect.width*(.14+.72*Math.random()))+'px;top:'+rect.top+'px';
+  p.style.cssText='width:'+size+'px;height:'+size+'px;left:'+(left+width*(.14+.72*Math.random()))+'px;top:'+top+'px';
   $('sparks').append(p);
   const anim=p.animate([{opacity:0},{opacity:1,offset:.18},{transform:'translate('+(Math.random()-.5)*58+'px,-'+(45+Math.random()*116)+'px) scale(.2)',opacity:0}],{duration:630+Math.random()*690,easing:'ease-out'});
   anim.onfinish=anim.oncancel=()=>p.remove();
@@ -931,7 +1069,8 @@ function point(e,first=false){
  up(id);pointers.set(id,m);
  if(m){
   if(playback?.take.test)endPlay();
-  const r=k.getBoundingClientRect(), force=e.pointerType==='pen'&&e.pressure?e.pressure:(e.clientY-r.top)/r.height;
+  const r=k.getBoundingClientRect(), force=e.pointerType==='pen'&&e.pressure?e.pressure:
+    rotated?(r.right-e.clientX)/r.width:(e.clientY-r.top)/r.height;
   down(id,m,clamp(.37+force*.55+(velocity-.76)*.72,.16,1));
  }
 }
@@ -1124,6 +1263,7 @@ function modal(title,html){
  $('inner').innerHTML=(title?'<h2 id="title">'+title+'</h2>':'')+html;
  if(!panel.open)panel.showModal();
  panel.scrollTop=0;
+ $('inner').scrollTop=0;
 }
 $('close').onclick=()=>panel.close();
 panel.onclick=e=>{
@@ -1152,16 +1292,29 @@ function library(){
 }
 $('letter').onclick=()=>modal('','<div class="note">'+icon('mail')+'<h2 id="title">给你</h2><p>你问，能做 88 个键吗？</p><p>从最左边的 A0 到最右边的 C8，<br>一个都没少。</p><p>月亮替我留了盏灯。<br>你慢慢弹，我慢慢听。</p><footer>For you</footer></div>');
 $('help').onclick=()=>modal('演奏指南',
+ (orientationButton.hidden?'':'<p><strong>横屏演奏</strong><br>手机顶部朝左横握即可弹奏。点上方的「竖屏」或「横屏」随时切换，无需修改手机设置。</p>')+
  '<p><strong>指尖弹奏</strong><br>直接点琴键，靠近红毡轻，靠近前端响。多指可以弹和弦，按住横滑可以滑奏。</p>'+
  '<p><strong>找到 88 个音</strong><br>点键数切换键宽，拖动中间的小键盘选音区。左右两端的按钮可移动一个八度。金色小菱形标记中央 C。</p>'+
  '<p><strong>电脑键盘</strong><br>A S D F G H J K 弹白键，W E T Y U 弹黑键。用 [ 和 ] 移动八度，按住空格延音，Shift 加重，Esc 止音。点「音名」切换按键提示。</p>'+
  '<p><strong>留一段琴声</strong><br>点「录制」再弹，点「停止」保存。在录音簿里回放或导出 MIDI。清除浏览器数据也会清除录音。</p>'+
  '<hr><p class="small">听不到声音时，请检查音量和静音开关，也可以在系统浏览器中打开。首次载入音色需要网络。</p>'+
  '<p class="small">音源来自爱荷华大学电子音乐工作室的 <a href="https://theremin.music.uiowa.edu/MISpiano.html" target="_blank" rel="noopener">Steinway &amp; Sons Model B 录音</a>，Evan Mazunik 演奏。以 A4 = 440 Hz 逐键校准，每个键使用一个独立采样。个人制作，与品牌方无隶属关系。</p>');
+// Native range inputs in some webviews still track physical X after a CSS turn.
+function slideControl(e){
+ if(!rotated)return;
+ if(e.cancelable)e.preventDefault();
+ const el=e.currentTarget,t=e.changedTouches[0];
+ if(!t)return;
+ const box=el.getBoundingClientRect();
+ const fraction=clamp((t.clientY-box.top-6)/Math.max(1,box.height-12),0,1);
+ el.value=+el.min+fraction*(el.max-el.min);
+ el.dispatchEvent(new Event('input',{bubbles:true}));
+}
 function range(id,value,min,max,fn){
  const el=$(id);el.min=min;el.max=max;el.value=value;
  const draw=()=>{el.style.setProperty('--fill',(+el.value-min)/(max-min)*100+'%')};
  el.oninput=()=>{draw();fn(+el.value)};
+ for(const event of ['touchstart','touchmove','touchend'])el.addEventListener(event,slideControl,{passive:false});
  draw();
 }
 let was=80;
